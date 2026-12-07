@@ -4,9 +4,10 @@ services:
     container_name: thetaterminal-v3
     restart: unless-stopped
     environment:
+      - THETADATA_API_KEY
       - THETA_V3_USER
       - THETA_V3_PASS
-      - THETA_V3_JAR_URL=https://download-unstable.thetadata.us/ThetaTerminalv3.jar
+      - THETA_V3_JAR_URL=${THETA_V3_JAR_URL:-https://downloads.thetadata.us/ThetaTerminalv3.jar}
     ports:
       - "25503:25503"
     networks:
